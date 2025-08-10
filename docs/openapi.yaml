@@ -1,0 +1,66 @@
+
+openapi: 3.0.3
+info:
+  title: AutoBackend API
+  version: 0.2.0
+paths:
+  /api/ping:
+    get:
+      responses:
+        '200': { description: pong }
+  /api/auth/magic-link:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { email: { type: string, format: email } } }
+      responses:
+        '200': { description: magic link sent }
+  /api/products:
+    get:
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: pageSize
+          schema: { type: integer }
+      responses:
+        '200': { description: list products }
+    post:
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                price: { type: number }
+                imageUrls:
+                  type: array
+                  items: { type: string }
+      responses:
+        '200': { description: created }
+  /api/uploads/presign:
+    post:
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                key: { type: string }
+                contentType: { type: string }
+      responses:
+        '200': { description: presigned url }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

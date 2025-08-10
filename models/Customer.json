@@ -1,0 +1,24 @@
+{
+  "table": "customers",
+  "fields": [
+    {
+      "name": "email",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "is_vip",
+      "type": "boolean"
+    }
+  ],
+  "permissions": {
+    "read": "auth",
+    "create": "auth",
+    "update": "auth",
+    "delete": "role:admin"
+  }
+}

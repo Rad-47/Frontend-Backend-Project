@@ -1,0 +1,37 @@
+
+// Optional Prisma schema if you prefer to access Postgres via Prisma instead of Supabase client.
+// Update DATABASE_URL in your Netlify/Env to point to the same Postgres your Supabase project uses
+// (Connection string available in Supabase → Settings → Database).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id         String   @id @default(cuid())
+  name       String
+  price      Decimal
+  imageUrls  String[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  userId    String
+  total     Decimal   @default(0)
+  createdAt DateTime  @default(now())
+}
